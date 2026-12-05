@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #000000;
+  --bg-surface-deep: #0c0c0c;
+  --bg-surface-card: #141414;
+  --bg-surface-elevated: #1c1c1c;
+  --bg-navbar: rgba(5, 5, 5, 0.12);
+  --text-primary: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.6);
+  --text-wordmark: rgba(255, 255, 255, 0.16);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --accent-green: #4bd927;
+  --accent-orange: #ff791b;
+  --accent-orange-tint: rgba(255, 121, 27, 0.1);
+}
+
+@theme inline {
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-surface-deep: var(--bg-surface-deep);
+  --color-bg-surface-card: var(--bg-surface-card);
+  --color-bg-surface-elevated: var(--bg-surface-elevated);
+  --color-text-primary: var(--text-primary);
+  --color-text-muted: var(--text-muted);
+  --color-accent-green: var(--accent-green);
+  --color-accent-orange: var(--accent-orange);
+  --font-display: var(--font-inter-display), var(--font-inter), sans-serif;
+  --font-sans: var(--font-inter-display), var(--font-inter), sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-inter-display), var(--font-inter), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Framer OpenType stylistic alternates for Inter Display headings */
+.font-display-cv {
+  font-family: var(--font-inter-display), var(--font-inter), sans-serif;
+  font-feature-settings: "cv12" on, "cv05" on, "cv13" on, "cv06" on;
+}
+
+/* Card hairline ring shadow matching rgba(255, 255, 255, 0.08) 0 0 0 2px */
+.card-ring {
+  box-shadow: 0 0 0 2px var(--border-subtle);
+}
+
+/* Exact Framer typography presets with breakpoints: >=1200px, 810-1199px, <=809px */
+.preset-hero-h1 {
+  font-family: var(--font-inter-display), var(--font-inter), sans-serif;
+  font-feature-settings: "cv12" on, "cv05" on, "cv13" on, "cv06" on;
+  font-weight: 700;
+  font-size: 94px;
+  line-height: 1em;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+@media (max-width: 1199.98px) {
+  .preset-hero-h1 {
+    font-size: 76px;
+  }
+}
+@media (max-width: 809.98px) {
+  .preset-hero-h1 {
+    font-size: 48px;
+  }
+}
+
+.preset-cta-h2 {
+  font-family: var(--font-inter-display), var(--font-inter), sans-serif;
+  font-feature-settings: "cv12" on, "cv05" on, "cv13" on, "cv06" on;
+  font-weight: 700;
+  font-size: 64px;
+  line-height: 1em;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+@media (max-width: 809.98px) {
+  .preset-cta-h2 {
+    font-size: 42px;
+  }
+}
+
+.preset-section-h2 {
+  font-family: var(--font-inter-display), var(--font-inter), sans-serif;
+  font-feature-settings: "cv12" on, "cv05" on, "cv13" on, "cv06" on;
+  font-weight: 700;
+  font-size: 56px;
+  line-height: 1.1em;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+@media (max-width: 1199.98px) {
+  .preset-section-h2 {
+    font-size: 48px;
+  }
+}
+@media (max-width: 809.98px) {
+  .preset-section-h2 {
+    font-size: 38px;
+  }
+}
+
+.preset-feature-h2 {
+  font-family: var(--font-inter-display), var(--font-inter), sans-serif;
+  font-feature-settings: "cv12" on, "cv05" on, "cv13" on, "cv06" on;
+  font-weight: 700;
+  font-size: 48px;
+  line-height: 1.1em;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+@media (max-width: 809.98px) {
+  .preset-feature-h2 {
+    font-size: 36px;
+  }
+}
+
+.preset-benefit-h3 {
+  font-family: var(--font-inter-display), var(--font-inter), sans-serif;
+  font-feature-settings: "cv12" on, "cv05" on, "cv13" on, "cv06" on;
+  font-weight: 600;
+  font-size: 36px;
+  line-height: 1.2em;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.preset-quote-h4 {
+  font-family: var(--font-inter-display), var(--font-inter), sans-serif;
+  font-feature-settings: "cv12" on, "cv05" on, "cv13" on, "cv06" on;
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.3em;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.preset-lead-p {
+  font-family: var(--font-inter-display), var(--font-inter), sans-serif;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 150%;
+  letter-spacing: 0em;
+}
+
+.preset-card-p {
+  font-family: var(--font-inter-display), var(--font-inter), sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.2em;
+  letter-spacing: 0em;
+}
+
+.preset-body-p {
+  font-family: var(--font-inter-display), var(--font-inter), sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 150%;
+  letter-spacing: 0em;
+}
+
+.preset-btn-label {
+  font-family: var(--font-inter-display), var(--font-inter), sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 130%;
+  letter-spacing: 0em;
+}
+
+.preset-small-p {
+  font-family: var(--font-inter-display), var(--font-inter), sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 150%;
+  letter-spacing: 0em;
+}
+
+.preset-caption-p {
+  font-family: var(--font-inter-display), var(--font-inter), sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 150%;
+  letter-spacing: 0em;
+}
+
+/* Link hover transition matching Framer .framer-styles-preset-1301286 */
+.nav-link-transition {
+  color: var(--text-muted);
+  transition: color 0.4s cubic-bezier(0.44, 0, 0.56, 1);
+}
+.nav-link-transition:hover,
+.nav-link-transition:focus-visible {
+  color: var(--text-primary);
+}
+
+/* Section responsive padding helpers */
+.section-pad {
+  padding: 80px 64px;
+}
+@media (max-width: 1199.98px) {
+  .section-pad {
+    padding: 80px 32px;
+  }
+}
+@media (max-width: 809.98px) {
+  .section-pad {
+    padding: 64px 24px;
+  }
+}
+
+.hero-mask {
+  -webkit-mask-image: linear-gradient(#000 60%, transparent 100%);
+  mask-image: linear-gradient(#000 60%, transparent 100%);
+}
+@media (max-width: 809.98px) {
+  .hero-mask {
+    -webkit-mask-image: linear-gradient(#000 75%, transparent 100%);
+    mask-image: linear-gradient(#000 75%, transparent 100%);
+  }
+}
+
+.shader-radial-mask {
+  -webkit-mask-image: radial-gradient(50% 50%, transparent 0%, #000 216%);
+  mask-image: radial-gradient(50% 50%, transparent 0%, #000 216%);
+}
