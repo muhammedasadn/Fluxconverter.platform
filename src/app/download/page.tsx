@@ -30,12 +30,14 @@ export default function DownloadPage() {
 
           <DownloadCatalogClient />
 
-          <div className="flex items-center gap-[8px] preset-caption-p text-white/60">
-            <ShieldCheck size={16} className="text-[#4bd927]" />
-            <span>
-              Downloads start directly on FluxConvert with automatic latest
-              release resolution (GPLv3).
-            </span>
+          <div className="w-full rounded-[20px] bg-[#141414] card-ring p-[20px] flex flex-col gap-[8px]">
+            <div className="flex items-center gap-[8px] preset-small-p font-semibold text-white">
+              <ShieldCheck size={18} className="text-[#4bd927]" />
+              <span>Installing on Windows or Android</span>
+            </div>
+            <p className="preset-caption-p text-white/60">
+              Official builds are compiled transparently from open-source GPLv3 repositories on GitHub Releases. If Windows Defender SmartScreen displays &ldquo;Windows protected your PC&rdquo; on preview builds, click <strong className="text-white/90">More info</strong> and then <strong className="text-white/90">Run anyway</strong>.
+            </p>
           </div>
         </Container>
       </Section>
